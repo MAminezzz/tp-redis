@@ -1,9 +1,10 @@
 """La base de données : SQLite, un simple fichier (boutique.db) créé au premier lancement."""
+import os
 import random
 import sqlite3
 from pathlib import Path
 
-FICHIER = Path(__file__).parent / "boutique.db"
+FICHIER = Path("/tmp/boutique.db") if os.environ.get("VERCEL") else Path(__file__).parent / "boutique.db"
 CATEGORIES = ["informatique", "maison", "sport", "livres"]
 NB_PRODUITS = 2_000
 NB_AVIS = 200_000
